@@ -39,6 +39,7 @@ public class ScanActivity extends AppCompatActivity {
     private View buttonsRow;
 
     private byte[] lastScanData;
+    private ScanPdfController printoraPdf;
     private String lastScanFormat;
 
     private final int[] resolutions = {75, 100, 150, 200, 300};
@@ -61,6 +62,7 @@ public class ScanActivity extends AppCompatActivity {
         textStatus = findViewById(R.id.text_status);
         imagePreview = findViewById(R.id.image_preview);
         buttonsRow = findViewById(R.id.buttons_row);
+        printoraPdf = new ScanPdfController(this, (android.widget.LinearLayout) buttonsRow.getParent());
 
         spinnerResolution.setAdapter(new ArrayAdapter<>(this,
                 android.R.layout.simple_spinner_dropdown_item, resolutionLabels));
@@ -106,6 +108,8 @@ public class ScanActivity extends AppCompatActivity {
     }
 
     private void startScan() {
+        lastScanData = null;
+        printoraPdf.resetCurrent();
         String ip = getPrinterIp();
         int resIndex = spinnerResolution.getSelectedItemPosition();
         int colorIndex = spinnerColor.getSelectedItemPosition();
@@ -145,6 +149,7 @@ public class ScanActivity extends AppCompatActivity {
                     Bitmap bmp = BitmapFactory.decodeByteArray(finalImageData, 0, finalImageData.length);
                     if (bmp != null) {
                         imagePreview.setImageBitmap(bmp);
+                        printoraPdf.setCurrent(finalImageData);
                         buttonsRow.setVisibility(View.VISIBLE);
                         textStatus.setText(getString(R.string.scan_status_done,
                                 finalImageData.length / 1024));
@@ -158,6 +163,10 @@ public class ScanActivity extends AppCompatActivity {
         }).start();
     }
 
+    @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == ScanPdfController.SAVE_PDF && resultCode == RESULT_OK && data != null) printoraPdf.save(data.getData());
+    }
     private void saveImage() {
         if (lastScanData == null) return;
 
