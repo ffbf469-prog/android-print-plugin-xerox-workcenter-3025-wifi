@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Xerox 3025 Print Plugin</string>
+    <string name="app_name">PRINTORA · Xerox 3025</string>
     <string name="settings_subtitle">Printer configuration</string>
 
     <string name="pref_category_printer">Printer Settings</string>
