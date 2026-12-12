@@ -7,7 +7,7 @@ android {
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.xerox3025.printplugin"
+        applicationId "com.xerox3025.printplugin.printora"
         minSdk 26
         targetSdk 34
         versionCode Integer.parseInt(project.findProperty("VERSION_CODE") ?: "1")
