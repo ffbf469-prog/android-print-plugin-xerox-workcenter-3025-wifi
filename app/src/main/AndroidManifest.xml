@@ -7,34 +7,32 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
+        android:name="com.xerox3025.printplugin.PrintoraApplication"
         android:allowBackup="true"
         android:usesCleartextTraffic="true"
-        android:icon="@drawable/ic_printer"
+        android:icon="@drawable/printora_icon"
         android:label="@string/app_name"
-        android:roundIcon="@drawable/ic_printer"
+        android:roundIcon="@drawable/printora_icon"
         android:supportsRtl="true"
         android:theme="@style/Theme.PrintPlugin">
 
-        <!-- Main settings activity -->
+        <activity android:name="com.xerox3025.printplugin.HomeActivity" android:exported="true" android:label="@string/app_name"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter></activity>
+        <activity android:name="com.xerox3025.printplugin.DocumentActivity" android:exported="false" />
+        <!-- Original settings activity -->
         <activity
-            android:name=".SettingsActivity"
+            android:name="com.xerox3025.printplugin.SettingsActivity"
             android:exported="true"
-            android:label="@string/app_name">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+            android:label="@string/app_name" />
 
         <!-- Job history activity -->
         <activity
-            android:name=".JobHistoryActivity"
+            android:name="com.xerox3025.printplugin.JobHistoryActivity"
             android:exported="false"
             android:label="Print Job History" />
 
         <!-- Scan activity -->
         <activity
-            android:name=".ScanActivity"
+            android:name="com.xerox3025.printplugin.ScanActivity"
             android:exported="false"
             android:label="@string/scan_title" />
 
@@ -51,7 +49,7 @@
 
         <!-- The PrintService itself -->
         <service
-            android:name=".Xerox3025PrintService"
+            android:name="com.xerox3025.printplugin.Xerox3025PrintService"
             android:exported="true"
             android:permission="android.permission.BIND_PRINT_SERVICE">
             <intent-filter>
